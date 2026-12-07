@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-atmosphere="all">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Suellen &amp; Leandro — Moodboard Gestante à Beira-Mar</title>
+  <meta
+    name="description"
+    content="Moodboard editorial e direção fotográfica para ensaio de gestante na praia — luz do nascer do sol, dia nublado e chuva com lente Sony FE 50mm f/1.8."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- z-1: Architectural structural column hairlines -->
+  <div class="arch-grid-lines" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- z-2: Ambient coastal horizon mist veil -->
+  <div class="atmosphere-veil" aria-hidden="true"></div>
+
+  <!-- z-3: Live fine-art atmospheric canvas (mist / dawn motes / rain streaks) -->
+  <canvas id="atmosphereCanvas" class="atmosphere-canvas" aria-hidden="true"></canvas>
+
+  <!-- z-45: Minimal floating architectural top bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#topo" class="brand-monogram" aria-label="Voltar ao início">
+        <span class="monogram-letters">S &amp; L</span>
+        <span class="monogram-sep" aria-hidden="true"></span>
+        <span class="monogram-sub">Caderno de Luz</span>
+      </a>
+
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a href="#manifesto">O Amor</a>
+        <a href="#materialidade">Matéria &amp; 50mm</a>
+        <a href="#galeria">Atmosferas</a>
+      </nav>
+
+      <div class="header-meta">
+        <span class="meta-optic">FE 50mm f/1.8</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- ================================================================
+         HERO — Multi-plane overlapping architectural composition
+         ================================================================ -->
+    <section class="hero-stage" aria-labelledby="heroTitle">
+      <!-- z-2: Giant parallax architectural watermark -->
+      <div class="hero-watermark" data-parallax="0.16" aria-hidden="true">50</div>
+
+      <div class="hero-architecture">
+        <!-- z-10: Primary monumental vertical photograph -->
+        <figure class="hero-plate-primary reveal-plate" data-parallax="0.06">
+          <div class="plate-frame">
+            <img
+              src="assets/photos/overcast-02.jpg"
+              alt="Suellen e Leandro abraçados na praia em dia nublado com vestido branco de linho esvoaçante"
+              fetchpriority="high"
+            />
+          </div>
+          <figcaption class="plate-edge-index">
+            <span>Prancha 00</span>
+            <span>Nublado · f/1.8</span>
+          </figcaption>
+        </figure>
+
+        <!-- z-24: Secondary overlapping sunrise inset frame -->
+        <figure
+          class="hero-plate-inset reveal-plate"
+          data-parallax="-0.1"
+          data-open-photo="sunrise-04"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir fotografia Sussurro de Aurora"
+        >
+          <div class="plate-frame">
+            <img
+              src="assets/photos/sunrise-04.jpg"
+              alt="Close-up romântico do casal com testas encostadas à luz dourada do nascer do sol"
+            />
+          </div>
+          <figcaption class="inset-stamp">Aurora · 50mm</figcaption>
+        </figure>
+
+        <!-- z-28: Tertiary overlapping rain detail frame -->
+        <figure
+          class="hero-plate-detail reveal-plate"
+          data-parallax="0.12"
+          data-open-photo="rain-05"
+          role="button"
+          tabindex="0"
+          aria-label="Abrir fotografia Gotas sobre o Ventre"
+        >
+          <div class="plate-frame">
+            <img
+              src="assets/photos/rain-05.jpg"
+              alt="Detalhe íntimo das mãos do casal sobre a barriga gestante sob gotas suaves de chuva"
+            />
+          </div>
+          <figcaption class="inset-stamp">Chuva · Detalhe</figcaption>
+        </figure>
+
+        <!-- z-32: Floating architectural frosted-glass manifesto card overlapping primary photo -->
+        <div class="hero-title-plaque reveal-plate" data-parallax="-0.05">
+          <div class="plaque-coords">
+            <span>Direção Fotográfica</span>
+            <span>Praia · Gestação</span>
+          </div>
+
+          <h1 id="heroTitle" class="hero-title">
+            Suellen &amp; Leandro
+          </h1>
+
+          <p class="hero-lead">
+            Um estudo de luz, bruma e silêncio à beira-mar. Entre o primeiro fio da aurora, o véu
+            nublado e a poesia da chuva, o branco do linho encontra o contorno de uma nova vida.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#galeria" class="btn-architectural">Explorar os 15 estudos</a>
+            <button type="button" class="btn-ghost" id="cycleAtmosphereBtn">
+              Mudar clima: <strong id="atmosphereBtnLabel">Névoa</strong>
+            </button>
+          </div>
+        </div>
+
+        <!-- z-34: Floating vertical elevation ruler -->
+        <div class="hero-elevation-ruler" aria-hidden="true">
+          <span class="ruler-tick"></span>
+          <span class="ruler-label">Chiaroscuro &amp; Pictorialismo</span>
+          <span class="ruler-tick"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MANIFESTO — Simple poetic prose on love & pregnancy
+         ================================================================ -->
+    <section id="manifesto" class="manifesto-section">
+      <div class="section-shell">
+        <div class="manifesto-composition">
+          <!-- z-10: Background soft plate -->
+          <figure
+            class="manifesto-photo reveal-plate"
+            data-parallax="0.07"
+            data-open-photo="overcast-01"
+            role="button"
+            tabindex="0"
+            aria-label="Abrir fotografia Horizonte de Prata"
+          >
+            <div class="plate-frame">
+              <img
+                src="assets/photos/overcast-01.jpg"
+                alt="Casal gestante abraçado em praia deserta sob nuvens suaves refletidas na areia molhada"
+                loading="lazy"
+              />
+            </div>
+            <span class="floating-z-tag">Plano 01 · Horizonte</span>
+          </figure>
+
+          <!-- z-26: Overlapping architectural paper folio -->
+          <article class="manifesto-folio reveal-plate" data-parallax="-0.06">
+            <div class="folio-header">
+              <span class="folio-index">Nota sobre o Amor e a Espera</span>
+              <span class="folio-crosshair" aria-hidden="true">+</span>
+            </div>
+
+            <h2 class="section-heading">
+              Quando dois corpos aprendem a guardar o tempo
+            </h2>
+
+            <div class="manifesto-prose">
+              <p>
+                A gestação tem o ritmo das marés: não obedece à pressa, transforma a paisagem em
+                silêncio e faz da espera a forma mais delicada de presença.
+              </p>
+              <p>
+                Amar, nesse instante, é desacelerar até ouvir a respiração do vento no linho branco.
+                É reconhecer na curva do ventre o lugar onde duas histórias se tornam abrigo para um
+                novo começo — sem excessos, apenas pele, luz verdadeira e afeto inteiro.
+              </p>
+            </div>
+
+            <div class="manifesto-signature">
+              <span>Estética Pictorialista</span>
+              <span>Luz natural sem interferência</span>
+            </div>
+          </article>
+
+          <!-- z-34: Overlapping small intimate quote plaque bridging both layers -->
+          <aside class="manifesto-quote-bridge reveal-plate" data-parallax="0.11">
+            <blockquote>
+              “Não fotografamos apenas o que se vê na praia, mas a temperatura do silêncio entre
+              vocês antes da chegada.”
+            </blockquote>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         MATERIALIDADE — Cloudy coastal pastel palette, summer whites & 50mm guide
+         ================================================================ -->
+    <section id="materialidade" class="material-section">
+      <div class="section-shell">
+        <div class="section-intro reveal-plate">
+          <span class="section-kicker">Arquitetura Visual</span>
+          <h2 class="section-heading">Paleta nublada, texturas de verão e o olhar da 50mm</h2>
+          <p class="section-summary">
+            Cada escolha existe para harmonizar o casal com o mar: tons pastéis velados pela bruma,
+            tecidos naturais em branco puro e a perspectiva humana da Sony FE 50mm f/1.8.
+          </p>
+        </div>
+
+        <!-- Overlapping fanned palette deck -->
+        <div class="palette-architecture reveal-plate">
+          <div class="palette-label-col">
+            <h3>Paleta Costeira Pastel &amp; Chiaroscuro</h3>
+            <p>
+              Toque ou passe sobre cada lâmina para elevar a amostra e sentir a transição do branco
+              de linho até a sombra profunda do mar.
+            </p>
+          </div>
+          <div class="swatch-deck" id="swatchDeck" role="list" aria-label="Amostras de cor costeira">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Summer White Fabrics — Layered architectural cards -->
+        <div class="fabrics-architecture">
+          <div class="fabrics-header reveal-plate">
+            <h3>Vestuário em Branco &amp; Texturas de Verão</h3>
+            <span>Linho · Laise · Crochê · Gaze</span>
+          </div>
+          <div class="fabrics-stagger" id="fabricsGrid">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Interactive Sony FE 50mm f/1.8 Viewfinder & Framing Architecture -->
+        <div class="optic-architecture reveal-plate">
+          <div class="optic-stage">
+            <!-- z-10: Live preview plate behind viewfinder -->
+            <div class="optic-preview-wrap">
+              <img
+                id="opticPreviewImg"
+                src="assets/photos/sunrise-01.jpg"
+                alt="Exemplo de enquadramento na lente Sony FE 50mm f/1.8"
+                loading="lazy"
+              />
+              <!-- z-20: Architectural viewfinder reticle overlay -->
+              <div class="viewfinder-reticle" id="viewfinderReticle" aria-hidden="true">
+                <div class="reticle-crop-box" id="reticleCropBox">
+                  <span class="corner tl"></span>
+                  <span class="corner tr"></span>
+                  <span class="corner bl"></span>
+                  <span class="corner br"></span>
+                  <span class="reticle-tag" id="reticleTag">50mm · Espaço Negativo</span>
+                </div>
+                <div class="reticle-hud">
+                  <span>SONY FE 50mm F1.8</span>
+                  <span id="reticleAperture">f/2.2 – f/2.8</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- z-28: Overlapping technical dossier card -->
+            <div class="optic-dossier">
+              <div class="dossier-top">
+                <span>Óptica &amp; Planos de Imagem</span>
+                <strong id="opticCode">PL.01</strong>
+              </div>
+
+              <div class="plan-selector" id="planSelector" role="tablist" aria-label="Planos fotográficos 50mm">
+                <!-- Populated by app.js -->
+              </div>
+
+              <div class="optic-details" id="opticDetails" aria-live="polite">
+                <!-- Populated by app.js -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         GALERIA — 3 Lighting Atmospheres x 5 Plates = 15 Photographs
+         ================================================================ -->
+    <section id="galeria" class="gallery-section">
+      <!-- z-60: Sticky floating architectural atmosphere dock -->
+      <div class="atmosphere-dock-wrap">
+        <div class="atmosphere-dock" role="tablist" aria-label="Filtrar por atmosfera de luz">
+          <button
+            type="button"
+            class="dock-btn is-active"
+            role="tab"
+            aria-selected="true"
+            data-filter="all"
+          >
+            <span class="dock-index">15</span>
+            <span class="dock-label">Todas as Luzes</span>
+          </button>
+          <button
+            type="button"
+            class="dock-btn"
+            role="tab"
+            aria-selected="false"
+            data-filter="sunrise"
+          >
+            <span class="dock-index">I</span>
+            <span class="dock-label">Nascer do Sol</span>
+          </button>
+          <button
+            type="button"
+            class="dock-btn"
+            role="tab"
+            aria-selected="false"
+            data-filter="overcast"
+          >
+            <span class="dock-index">II</span>
+            <span class="dock-label">Nublado</span>
+          </button>
+          <button
+            type="button"
+            class="dock-btn"
+            role="tab"
+            aria-selected="false"
+            data-filter="rain"
+          >
+            <span class="dock-index">III</span>
+            <span class="dock-label">Chuva</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="chaptersContainer" class="chapters-container">
+        <!-- Populated dynamically with asymmetric overlapping architectural layouts -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ================================================================
+       FOOTER — Couple references & exhibition colophon
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="section-shell">
+      <div class="footer-architecture reveal-plate">
+        <div class="footer-poetic">
+          <span class="footer-mark">S &amp; L · Caderno de Referência</span>
+          <h2>Que a luz da praia encontre vocês exatamente como são.</h2>
+          <p>
+            Moodboard concebido sob medida para o ensaio de gestante de Suellen Dubsky e Leandro
+            Ferreira — pronto para acompanhar o sol nascente, a suavidade nublada ou a beleza rara
+            da chuva à beira-mar.
+          </p>
+        </div>
+
+        <div class="footer-credits">
+          <div class="credit-block">
+            <span class="credit-label">Casal &amp; Inspiração</span>
+            <a
+              href="https://www.instagram.com/suellendubsky/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @suellendubsky
+            </a>
+            <a
+              href="https://www.instagram.com/drleandroferreira/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              @drleandroferreira
+            </a>
+          </div>
+          <div class="credit-block">
+            <span class="credit-label">Especificação Óptica</span>
+            <span>Sony FE 50mm f/1.8</span>
+            <span>Chiaroscuro &amp; Pictorialismo</span>
+            <span>15 Pranchas · 3 Climas</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================================================
+       MUSEUM LIGHTBOX — Curatorial inspection modal with touch swipe
+       ================================================================ -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="lightboxTitle"
+    hidden
+  >
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Fechar galeria">
+        <span>Fechar</span>
+        <span aria-hidden="true">×</span>
+      </button>
+
+      <div class="lightbox-body">
+        <div class="lightbox-media-col">
+          <button type="button" class="lightbox-nav prev" id="lightboxPrev" aria-label="Foto anterior">
+            ‹
+          </button>
+          <figure class="lightbox-figure">
+            <img id="lightboxImg" src="" alt="" />
+          </figure>
+          <button type="button" class="lightbox-nav next" id="lightboxNext" aria-label="Próxima foto">
+            ›
+          </button>
+        </div>
+
+        <aside class="lightbox-plaque">
+          <div class="lb-meta-top">
+            <span id="lightboxCode" class="lb-code">I.01</span>
+            <span id="lightboxChapter" class="lb-chapter">Nascer do Sol</span>
+          </div>
+
+          <h3 id="lightboxTitle" class="lb-title"></h3>
+          <p id="lightboxPoetic" class="lb-poetic"></p>
+
+          <dl class="lb-specs">
+            <div>
+              <dt>Plano</dt>
+              <dd id="lightboxPlan"></dd>
+            </div>
+            <div>
+              <dt>Ângulo</dt>
+              <dd id="lightboxAngle"></dd>
+            </div>
+            <div>
+              <dt>Lente &amp; Exposição</dt>
+              <dd id="lightboxSettings"></dd>
+            </div>
+            <div>
+              <dt>Luz &amp; Chiaroscuro</dt>
+              <dd id="lightboxLighting"></dd>
+            </div>
+            <div>
+              <dt>Direção de Cena</dt>
+              <dd id="lightboxDirection"></dd>
+            </div>
+          </dl>
+
+          <div class="lb-counter" id="lightboxCounter">01 / 15</div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
